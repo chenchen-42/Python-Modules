@@ -103,6 +103,7 @@ class LogProcessor(DataProcessor):
 def main() -> None:
     print("=== Code Nexus - Data Processor ===")
 
+    print()
     print("Testing Numeric Processor...")
     numeric = NumericProcessor()
     for sample in (42, "Hello"):
@@ -122,6 +123,7 @@ def main() -> None:
         rank, value = numeric.output()
         print(f"  Numeric value {rank}: {value}")
 
+    print()
     print("Testing Text Processor...")
     text = TextProcessor()
     print(f"  Trying to validate input '42': {text.validate(42)}")
@@ -132,6 +134,7 @@ def main() -> None:
     rank, value = text.output()
     print(f"  Text value {rank}: {value}")
 
+    print()
     print("Testing Log Processor...")
     logs = LogProcessor()
     print(f"  Trying to validate input 'Hello': {logs.validate('Hello')}")

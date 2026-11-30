@@ -134,9 +134,11 @@ def consume(proc: DataProcessor, count: int) -> None:
 
 def main() -> None:
     print("=== Code Nexus - Data Stream ===")
+    print()
     print("Initialize Data Stream...")
     stream = DataStream()
     stream.print_processors_stats()
+    print()
 
     numeric = NumericProcessor()
     text = TextProcessor()
@@ -144,6 +146,7 @@ def main() -> None:
 
     print("Registering Numeric Processor")
     stream.register_processor(numeric)
+    print()
 
     batch: list[Any] = [
         "Hello world",
@@ -157,6 +160,7 @@ def main() -> None:
     print(f"Send first batch of data on stream: {batch}")
     stream.process_stream(batch)
     stream.print_processors_stats()
+    print()
 
     print("Registering other data processors")
     stream.register_processor(text)
@@ -164,6 +168,7 @@ def main() -> None:
     print("Send the same batch again")
     stream.process_stream(batch)
     stream.print_processors_stats()
+    print()
 
     print("Consume some elements from the data processors: "
           "Numeric 3, Text 2, Log 1")

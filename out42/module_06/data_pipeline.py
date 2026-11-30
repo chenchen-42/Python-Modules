@@ -173,11 +173,15 @@ class DataStream:
 
 def main() -> None:
     print("=== Code Nexus - Data Pipeline ===")
+    print()
     print("Initialize Data Stream...")
+    print()
     stream = DataStream()
     stream.print_processors_stats()
+    print()
 
     print("Registering Processors")
+    print()
     stream.register_processor(NumericProcessor())
     stream.register_processor(TextProcessor())
     stream.register_processor(LogProcessor())
@@ -192,12 +196,16 @@ def main() -> None:
         ["Hi", "five"],
     ]
     print(f"Send first batch of data on stream: {first}")
+    print()
     stream.process_stream(first)
     stream.print_processors_stats()
+    print()
 
     print("Send 3 processed data from each processor to a CSV plugin:")
     stream.output_pipeline(3, CsvExportPlugin())
+    print()
     stream.print_processors_stats()
+    print()
 
     second: list[Any] = [
         21,
@@ -209,11 +217,14 @@ def main() -> None:
         "World hello",
     ]
     print(f"Send another batch of data: {second}")
+    print()
     stream.process_stream(second)
     stream.print_processors_stats()
+    print()
 
     print("Send 5 processed data from each processor to a JSON plugin:")
     stream.output_pipeline(5, JsonExportPlugin())
+    print()
     stream.print_processors_stats()
 
 
