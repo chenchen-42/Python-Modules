@@ -11,6 +11,7 @@ def battle(opponents: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
     try:
         for i, (first, first_strategy) in enumerate(fighters):
             for second, second_strategy in fighters[i + 1:]:
+                print()
                 print("* Battle *")
                 print(first.describe())
                 print(" vs.")
@@ -41,8 +42,10 @@ def main() -> None:
 
     run_tournament("Tournament 0 (basic)",
                    [(flame, normal), (transform, aggressive)])
+    print()
     run_tournament("Tournament 1 (error)",
                    [(transform, aggressive), (flame, aggressive)])
+    print()
     run_tournament("Tournament 2 (three opponents)",
                    [(flame, normal), (transform, aggressive),
                     (transform, normal)])

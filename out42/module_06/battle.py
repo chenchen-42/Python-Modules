@@ -24,9 +24,10 @@ def main() -> None:
     flame = FlameFactory()
     transform = TransformCreatureFactory()
     test_factory(flame)
+    print()
     test_factory(transform)
+    print()
     test_battle(flame, transform)
-
 
 if __name__ == "__main__":
     main()
