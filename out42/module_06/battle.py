@@ -29,5 +29,6 @@ def main() -> None:
     print()
     test_battle(flame, transform)
 
+
 if __name__ == "__main__":
     main()
