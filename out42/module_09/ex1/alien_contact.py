@@ -1,9 +1,12 @@
+#!/usr/bin/env python3
+
 from datetime import datetime
 from enum import Enum
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 
+# Enum: a closed set of named choices, any other value is rejected.
 class ContactType(str, Enum):
     RADIO = "radio"
     VISUAL = "visual"
@@ -32,7 +35,8 @@ class AlienContact(BaseModel):
                 and self.witness_count < 3):
             raise ValueError(
                 "Telepathic contact requires at least 3 witnesses")
-        if self.signal_strength > 7.0 and not self.message_received:
+        if self.signal_strength > 7.0 and not (
+                self.message_received and self.message_received.strip()):
             raise ValueError("Strong signals (> 7.0) must include a message")
         return self
 
@@ -57,12 +61,7 @@ def build_report(**changes: object) -> AlienContact:
     return AlienContact.model_validate(data)
 
 
-def main() -> None:
-    print("Alien Contact Log Validation")
-    print("=" * 38)
-
-    contact: AlienContact = build_report()
-    print("Valid contact report:")
+def display_contact(contact: AlienContact) -> None:
     print(f"ID: {contact.contact_id}")
     print(f"Type: {contact.contact_type.value}")
     print(f"Location: {contact.location}")
@@ -71,8 +70,20 @@ def main() -> None:
     print(f"Witnesses: {contact.witness_count}")
     print(f"Message: '{contact.message_received}'")
 
+
+def main() -> None:
+    print("Alien Contact Log Validation")
+    print("=" * 40)
+
+    try:
+        contact: AlienContact = build_report()
+        print("Valid contact report:")
+        display_contact(contact)
+    except ValidationError as error:
+        print(f"Unexpected validation error: {first_error_message(error)}")
+
     print()
-    print("=" * 38)
+    print("=" * 40)
     try:
         build_report(contact_type="telepathic", witness_count=2,
                      signal_strength=5.0)

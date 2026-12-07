@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from datetime import datetime
 from enum import Enum
 
@@ -84,20 +86,7 @@ def make_mission(crew: list[CrewMember], mission_id: str = "M2024_MARS",
     )
 
 
-def main() -> None:
-    print("Space Mission Crew Validation")
-    print("=" * 41)
-
-    crew: list[CrewMember] = [
-        make_crew_member("CM001", "Sarah Connor", Rank.COMMANDER,
-                         "Mission Command", 15, 45),
-        make_crew_member("CM002", "John Smith", Rank.LIEUTENANT,
-                         "Navigation", 8, 38),
-        make_crew_member("CM003", "Alice Johnson", Rank.OFFICER,
-                         "Engineering", 3, 31),
-    ]
-    mission: SpaceMission = make_mission(crew)
-    print("Valid mission created:")
+def display_mission(mission: SpaceMission) -> None:
     print(f"Mission: {mission.mission_name}")
     print(f"ID: {mission.mission_id}")
     print(f"Destination: {mission.destination}")
@@ -109,8 +98,28 @@ def main() -> None:
         print(f"- {member.name} ({member.rank.value}) - "
               f"{member.specialization}")
 
+
+def main() -> None:
+    print("Space Mission Crew Validation")
+    print("=" * 40)
+
+    crew: list[CrewMember] = [
+        make_crew_member("CM001", "Sarah Connor", Rank.COMMANDER,
+                         "Mission Command", 15, 45),
+        make_crew_member("CM002", "John Smith", Rank.LIEUTENANT,
+                         "Navigation", 8, 38),
+        make_crew_member("CM003", "Alice Johnson", Rank.OFFICER,
+                         "Engineering", 3, 31),
+    ]
+    try:
+        mission: SpaceMission = make_mission(crew)
+        print("Valid mission created:")
+        display_mission(mission)
+    except ValidationError as error:
+        print(f"Unexpected validation error: {first_error_message(error)}")
+
     print()
-    print("=" * 41)
+    print("=" * 40)
     try:
         make_mission([
             make_crew_member("CM004", "Bob Stone", Rank.OFFICER,
